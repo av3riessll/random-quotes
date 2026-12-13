@@ -896,27 +896,30 @@
 
     /* На телефоне: логотип по центру под иконками, а иконки в правом углу */
     /* На телефоне: все по центру */
+        /* На телефоне: все по центру */
     @media (max-width: 480px) {
       .site-logo {
         font-size: 1.1rem; 
-        top: 65px;         /* Опускаем логотип ниже панели */
+        top: 65px;         /* Оставляем на этой высоте, так как панель станет ниже */
         left: 50%;         
         transform: translateX(-50%); 
       }
 
       .top-bar {
         top: 10px;
-        left: 50%;         /* Возвращаем панель на центр */
-        right: auto;       /* Убираем привязку к правому краю */
-        transform: translateX(-50%); /* Центрируем */
-        gap: 6px;
-        padding: 6px 8px;
+        left: 50%;         
+        right: auto;       
+        transform: translateX(-50%); 
+        gap: 4px;          /* Уменьшили расстояние между иконками */
+        padding: 5px 6px;  /* Уменьшили внутренние отступы панели */
+        width: max-content; /* Панель будет ровно по ширине иконок */
       }
 
       .icon-btn { 
-        width: 38px;       
-        height: 38px; 
-        font-size: 0.95rem; 
+        width: 36px;       /* Сделали иконки чуть меньше */
+        height: 36px; 
+        font-size: 0.9rem; 
+        border-radius: 8px; /* Чуть скруглили */
       }
     }
 </style>
