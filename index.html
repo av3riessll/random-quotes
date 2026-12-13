@@ -876,10 +876,36 @@
     ya-tr-span {
       display: none !important;
     }
-  </style>
+         .site-logo {
+      position: fixed;
+      top: 22px;      /* Чуть опустил, чтобы не прилипала к краю */
+      left: 24px;
+      z-index: 10;
+      font-family: inherit;
+      font-size: 1.8rem; /* Увеличили размер! */
+      font-weight: 900;  /* Сделали максимально жирным */
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: logo-flow 4s linear infinite;
+      pointer-events: none;
+    }
+
+    /* На телефоне оставляем размер поменьше, чтобы не наезжала на иконки */
+    @media (max-width: 480px) {
+      .site-logo {
+        font-size: 1.3rem; /* На телефоне 1.3rem */
+        top: 16px;
+        left: 16px;
+      }
+    } 
+</style>
 </head>
 <body>
-
+  <div class="site-logo">av3rirandom.quotes</div>
   <div class="bg-blob one"></div>
   <div class="bg-blob two"></div>
   <div class="bg-blob three"></div>
