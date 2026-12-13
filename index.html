@@ -895,29 +895,30 @@
     }
 
     /* На телефоне: логотип по центру под иконками, а иконки в правом углу */
-@media (max-width: 480px) {
-  .site-logo {
-    font-size: 1.1rem; 
-    top: 65px;         /* Опускаем логотип ниже панели с иконками */
-    left: 50%;         /* Ставим по центру */
-    transform: translateX(-50%); /* Выравниваем по центру */
-  }
+    /* На телефоне: все по центру */
+    @media (max-width: 480px) {
+      .site-logo {
+        font-size: 1.1rem; 
+        top: 65px;         /* Опускаем логотип ниже панели */
+        left: 50%;         
+        transform: translateX(-50%); 
+      }
 
-  .top-bar {
-    top: 10px;
-    right: 10px;
-    left: auto;        /* Убираем центрирование */
-    transform: none;   
-    gap: 6px;
-    padding: 6px 8px;
-  }
+      .top-bar {
+        top: 10px;
+        left: 50%;         /* Возвращаем панель на центр */
+        right: auto;       /* Убираем привязку к правому краю */
+        transform: translateX(-50%); /* Центрируем */
+        gap: 6px;
+        padding: 6px 8px;
+      }
 
-  .icon-btn { 
-    width: 38px;       /* Делаем иконки чуть меньше, чтобы влезли в один ряд */
-    height: 38px; 
-    font-size: 0.95rem; 
-  }
-}
+      .icon-btn { 
+        width: 38px;       
+        height: 38px; 
+        font-size: 0.95rem; 
+      }
+    }
 </style>
 </head>
 <body>
