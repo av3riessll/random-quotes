@@ -894,14 +894,30 @@
       pointer-events: none;
     }
 
-    /* На телефоне оставляем размер поменьше, чтобы не наезжала на иконки */
-    @media (max-width: 480px) {
-      .site-logo {
-        font-size: 1.3rem; /* На телефоне 1.3rem */
-        top: 16px;
-        left: 16px;
-      }
-    } 
+    /* На телефоне: логотип по центру под иконками, а иконки в правом углу */
+@media (max-width: 480px) {
+  .site-logo {
+    font-size: 1.1rem; 
+    top: 65px;         /* Опускаем логотип ниже панели с иконками */
+    left: 50%;         /* Ставим по центру */
+    transform: translateX(-50%); /* Выравниваем по центру */
+  }
+
+  .top-bar {
+    top: 10px;
+    right: 10px;
+    left: auto;        /* Убираем центрирование */
+    transform: none;   
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .icon-btn { 
+    width: 38px;       /* Делаем иконки чуть меньше, чтобы влезли в один ряд */
+    height: 38px; 
+    font-size: 0.95rem; 
+  }
+}
 </style>
 </head>
 <body>
