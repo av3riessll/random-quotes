@@ -922,6 +922,246 @@
         border-radius: 8px; /* Чуть скруглили */
       }
     }
+    /* ==================================================
+       ЖИДКОЕ СТЕКЛО ДЛЯ СЕЛЕКТОВ (Тип и Категория)
+       Переопределяет старые стили, поэтому просто
+       добавляем в конец <style>.
+       ================================================== */
+    .form-body select {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      padding: 12px 36px 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.16) 0%,
+          rgba(255, 255, 255, 0.06) 100%
+        );
+      backdrop-filter: blur(18px) saturate(170%) brightness(1.05);
+      -webkit-backdrop-filter: blur(18px) saturate(170%) brightness(1.05);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+        0 6px 18px rgba(0, 0, 0, 0.2);
+      transition:
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23b8b8d0' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 12px 8px;
+    }
+
+    body.light .form-body select {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.85) 0%,
+          rgba(255, 255, 255, 0.55) 100%
+        );
+      border-color: rgba(0, 0, 0, 0.12);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 6px 18px rgba(80, 70, 50, 0.12);
+    }
+
+    .form-body select:hover {
+      transform: scale(1.02);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 8px 24px rgba(0, 0, 0, 0.28);
+      animation: selectPulse 1.2s ease-in-out infinite;
+    }
+
+    .form-body select:focus {
+      outline: none;
+      transform: scale(1.02);
+      border-color: var(--accent-1);
+      box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--accent-1) 35%, transparent),
+        0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    @keyframes selectPulse {
+      0%, 100% {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.55),
+          0 8px 24px rgba(0, 0, 0, 0.28);
+      }
+      50% {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          0 10px 32px rgba(0, 0, 0, 0.38),
+          0 0 0 4px color-mix(in srgb, var(--accent-1) 12%, transparent);
+      }
+    }
+
+    .form-body select option {
+      background: #1e1e36;
+      color: #f1f1f7;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      border-radius: 8px;
+    }
+
+    .form-body select option:checked {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #1a1a2e;
+      font-weight: 700;
+    }
+
+    body.light .form-body select option {
+      background: #f4f1ea;
+      color: #1f1f2e;
+    }
+
+    body.light .form-body select option:checked {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #1a1a2e;
+    }
+    /* ==================================================
+       КАСТОМНЫЕ СТЕКЛЯННЫЕ СЕЛЕКТЫ
+       ================================================== */
+    .custom-select-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .custom-select {
+      position: relative;
+      user-select: none;
+    }
+
+    .custom-select-trigger {
+      width: 100%;
+      padding: 12px 36px 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+      backdrop-filter: blur(20px) saturate(180%) brightness(1.05);
+      -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.05);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 6px 18px rgba(0, 0, 0, 0.22);
+      transition:
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+      position: relative;
+    }
+
+    .custom-select-trigger::after {
+      content: "";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      width: 12px;
+      height: 8px;
+      transform: translateY(-50%);
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23b8b8d0' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>") no-repeat center;
+      background-size: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .custom-select.open .custom-select-trigger::after {
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    .custom-select-trigger:hover {
+      transform: scale(1.02);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+      animation: selectPulse 1.2s ease-in-out infinite;
+    }
+
+    .custom-select.open .custom-select-trigger {
+      border-color: var(--accent-1);
+      box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--accent-1) 30%, transparent),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .custom-select-options {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 12px 32px rgba(0, 0, 0, 0.35);
+      padding: 8px;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 50;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .custom-select.open .custom-select-options {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .custom-option {
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #1a1a2e;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.18s ease;
+    }
+
+    .custom-option:hover {
+      background: rgba(255, 255, 255, 0.55);
+      transform: translateX(4px);
+    }
+
+    .custom-option.selected {
+      background: rgba(255, 255, 255, 0.75);
+      font-weight: 700;
+    }
+
+    @keyframes selectPulse {
+      0%, 100% {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.6),
+          0 8px 24px rgba(0, 0, 0, 0.3);
+      }
+      50% {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.75),
+          0 10px 32px rgba(0, 0, 0, 0.4),
+          0 0 0 4px color-mix(in srgb, var(--accent-1) 14%, transparent);
+      }
+    }
 </style>
 </head>
 <body>
@@ -1002,21 +1242,30 @@
         <h2 id="form-title">➕ Добавить</h2>
         <button class="fav-remove" id="close-add" aria-label="Закрыть">✕</button>
       </div>
-      <form class="form-body" id="add-form">
-        <input type="hidden" id="edit-index" value="-1" />
-        <div class="form-row">
-          <div>
-            <label for="add-type">Тип</label>
-            <select id="add-type">
-              <option value="quote">Цитата</option>
-              <option value="joke">Шутка</option>
-            </select>
-          </div>
-          <div>
-            <label for="add-tag">Категория</label>
-            <select id="add-tag"></select>
-          </div>
+     <form class="form-body" id="add-form">
+  <input type="hidden" id="edit-index" value="-1" />
+  <div class="form-row">
+    <div class="custom-select-wrap">
+      <label>Тип</label>
+      <div class="custom-select" id="custom-type" data-value="quote">
+        <div class="custom-select-trigger">Цитата</div>
+        <div class="custom-select-options">
+          <div class="custom-option" data-value="quote">Цитата</div>
+          <div class="custom-option" data-value="joke">Шутка</div>
         </div>
+      </div>
+      <input type="hidden" id="add-type" value="quote" />
+    </div>
+
+    <div class="custom-select-wrap">
+      <label>Категория</label>
+      <div class="custom-select" id="custom-tag" data-value="мотивация">
+        <div class="custom-select-trigger">Мотивация</div>
+        <div class="custom-select-options" id="custom-tag-options"></div>
+      </div>
+      <input type="hidden" id="add-tag" value="мотивация" />
+    </div>
+  </div>
         <div>
           <label for="add-text">Текст</label>
           <textarea id="add-text" required placeholder="Введите текст..."></textarea>
@@ -1058,693 +1307,34 @@
   </div>
 
   <div class="toast" id="toast">Готово!</div>
+  <!-- Данные и Firebase -->
+  <script src="quotes.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAo6_Y5t5XtF5gFX6PEUqJUAwLzYtoMqLo",
+      authDomain: "quotes-app-86ddb.firebaseapp.com",
+      projectId: "quotes-app-86ddb",
+      storageBucket: "quotes-app-86ddb.firebasestorage.app",
+      messagingSenderId: "770021656576",
+      appId: "1:770021656576:web:d0dc76539c582d5bc630e5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.FIREBASE_DB = db;
+    window.FIREBASE_FUNCS = { collection, getDocs, addDoc, serverTimestamp };
+  </script>
+  
+<script>
     // ==================================================
     // 1. ДАННЫЕ (тестовые — потом заменим на большой блок)
     // ==================================================
-   const baseQuotes = [
-  // ========== ЦИТАТЫ (300) ==========
-  { type: "quote", text: "Единственный способ делать великую работу — любить то, что вы делаете.", author: "Стив Джобс", tag: "мотивация" },
-  { type: "quote", text: "Секрет движения вперёд — начать.", author: "Марк Твен", tag: "мотивация" },
-  { type: "quote", text: "Мы то, что мы делаем постоянно. Совершенство — не действие, а привычка.", author: "Аристотель", tag: "мудрость" },
-  { type: "quote", text: "Я знаю только то, что ничего не знаю.", author: "Сократ", tag: "мудрость" },
-  { type: "quote", text: "Не относитесь к жизни слишком серьёзно — вам из неё всё равно не выбраться живыми.", author: "Элберт Хаббард", tag: "жизнь" },
-  { type: "quote", text: "Всё, что нас не убивает, делает нас страннее.", author: "Народная мудрость", tag: "жизнь" },
-  { type: "quote", text: "Кофе — это не напиток, это состояние души.", author: "Кофеман", tag: "жизнь" },
-  { type: "quote", text: "Если хочешь идти быстро — иди один. Если хочешь идти далеко — иди вместе.", author: "Африканская пословица", tag: "мудрость" },
-  { type: "quote", text: "Лучшее время посадить дерево было двадцать лет назад. Следующее лучшее — сегодня.", author: "Китайская пословица", tag: "мотивация" },
-  { type: "quote", text: "Не бойся медленно идти, бойся стоять на месте.", author: "Китайская пословица", tag: "мотивация" },
-  { type: "quote", text: "Ты никогда не пересечёшь море, просто стоя на берегу и думая о воде.", author: "Рабиндранат Тагор", tag: "мотивация" },
-  { type: "quote", text: "Падать — это не поражение. Поражение — это остаться лежать.", author: "Конфуций", tag: "мотивация" },
-  { type: "quote", text: "Не важно, как медленно ты идёшь, главное — не останавливайся.", author: "Конфуций", tag: "мотивация" },
-  { type: "quote", text: "Выбери работу по душе, и тебе не придётся работать ни дня в своей жизни.", author: "Конфуций", tag: "мотивация" },
-  { type: "quote", text: "Тот, кто хочет — ищет возможности, тот, кто не хочет — ищет причины.", author: "Сократ", tag: "мотивация" },
-  { type: "quote", text: "Величайшая слава не в том, чтобы никогда не падать, а в том, чтобы каждый раз подниматься.", author: "Конфуций", tag: "мотивация" },
-  { type: "quote", text: "Начни с того, что необходимо, затем сделай возможное, и вдруг ты обнаружишь, что делаешь невозможное.", author: "Франциск Ассизский", tag: "мотивация" },
-  { type: "quote", text: "Успех — это сумма маленьких усилий, повторяемых день за днём.", author: "Роберт Кольер", tag: "успех" },
-  { type: "quote", text: "Не позволяй вчерашнему дню занять слишком много места в сегодняшнем.", author: "Уилл Роджерс", tag: "жизнь" },
-  { type: "quote", text: "Жизнь — это то, что происходит с тобой, пока ты строишь другие планы.", author: "Джон Леннон", tag: "жизнь" },
-  { type: "quote", text: "Делай сегодня то, что другие не хотят делать завтра.", author: "Джерри Райс", tag: "мотивация" },
-  { type: "quote", text: "Единственный человек, с которым ты должен сравнивать себя, — это ты в прошлом.", author: "Зиг Зиглар", tag: "мотивация" },
-  { type: "quote", text: "Талант — это когда ты можешь, а гений — это когда ты не можешь не делать.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Лучше сделать и пожалеть, чем не сделать и пожалеть вдвойне.", author: "Народная мудрость", tag: "жизнь" },
-  { type: "quote", text: "Настоящий успех — это когда ты просыпаешься с улыбкой и засыпаешь с удовольствием.", author: "Неизвестный", tag: "успех" },
-  { type: "quote", text: "Иногда самый большой риск — это не рисковать вовсе.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты не можешь изменить направление ветра, но можешь настроить паруса.", author: "Джим Рон", tag: "мотивация" },
-  { type: "quote", text: "Дисциплина — это мост между целями и достижениями.", author: "Джим Рон", tag: "успех" },
-  { type: "quote", text: "Не смотри на часы, делай то, что они делают. Иди вперёд.", author: "Сэм Левенсон", tag: "мотивация" },
-  { type: "quote", text: "Кто не рискует, тот не пьёт шампанского.", author: "Народная мудрость", tag: "жизнь" },
-  { type: "quote", text: "Ты становишься тем, о чём думаешь больше всего.", author: "Эрл Найтингейл", tag: "мудрость" },
-  { type: "quote", text: "Счастье — это не пункт назначения, а способ путешествия.", author: "Маргарет Ли Ранбек", tag: "жизнь" },
-  { type: "quote", text: "То, что ты делаешь сегодня, определяет твоё завтра.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Большие дела не делаются в одночасье.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бойся ошибок — это путь к мастерству.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Каждый день — это новый шанс начать заново.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Лучший способ предсказать будущее — создать его.", author: "Питер Друкер", tag: "мотивация" },
-  { type: "quote", text: "Никогда не поздно стать тем, кем ты мог бы быть.", author: "Джордж Элиот", tag: "мотивация" },
-  { type: "quote", text: "Ты не рождён для того, чтобы быть как все.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не позволяй страху убить твои мечты.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Смелость — это не отсутствие страха, а победа над ним.", author: "Нельсон Мандела", tag: "мотивация" },
-  { type: "quote", text: "Начинай там, где ты есть. Используй то, что у тебя есть. Делай то, что можешь.", author: "Артур Эш", tag: "мотивация" },
-  { type: "quote", text: "Через тернии к звёздам.", author: "Сенека", tag: "мотивация" },
-  { type: "quote", text: "Я никогда не проигрываю. Я либо побеждаю, либо учусь.", author: "Нельсон Мандела", tag: "мотивация" },
-  { type: "quote", text: "Чем больше ты читаешь, тем больше ты знаешь.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Книга — это сон, который ты держишь в руках.", author: "Нил Гейман", tag: "мудрость" },
-  { type: "quote", text: "Не все, кто странствует, теряются.", author: "Дж. Р. Р. Толкин", tag: "мудрость" },
-  { type: "quote", text: "Есть три способа делать что-то: правильный, неправильный и мой.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Я достаточно оптимистичен, чтобы знать, что даже это пройдёт.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Всё гениальное просто.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Люди могут забыть, что вы сказали, но они никогда не забудут, что вы заставили их почувствовать.", author: "Майя Энджелоу", tag: "мудрость" },
-  { type: "quote", text: "Не воспитывайте детей, они всё равно будут похожи на вас.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Счастье — это когда ты идешь на работу с радостью и возвращаешься домой с любовью.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Деньги не приносят счастья, но они могут купить тебе хороший кофе.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Я думал, что хуже не будет. Оказалось, я просто был оптимистом.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Жизнь — это как театр: кто-то играет, кто-то смотрит, а кто-то просто ищет выход.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Иногда нужно просто сказать «да» и посмотреть, что будет.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Однажды я сказал «нет». И это было лучшее решение в моей жизни.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Мудрый человек всегда найдёт выход из ситуации. А хитрый — создаст её.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Только в темноте ты можешь увидеть звёзды.", author: "Мартин Лютер Кинг", tag: "мудрость" },
-  { type: "quote", text: "У меня есть мечта.", author: "Мартин Лютер Кинг", tag: "мотивация" },
-  { type: "quote", text: "Всё, что ты можешь вообразить, реально.", author: "Пабло Пикассо", tag: "мотивация" },
-  { type: "quote", text: "Если ты не можешь объяснить что-то простыми словами, значит, ты сам этого не понимаешь.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Кто рано встаёт, тому Бог подаёт. Кто поздно встаёт — тому кофе.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Не важно, кто ты. Важно, кто ты рядом с другими.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Я не ленивый, я в режиме энергосбережения.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Хорошо там, где нас нет. Но и нас там нет — так что не проверишь.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Если жизнь даёт тебе лимоны — сделай лимонад. Если даёт грабли — наступи и иди дальше.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Я не толстый, я просто накапливаю энергию для зимней спячки.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Спорт — это здоровье. Здоровье — это жизнь. Жизнь — это спорт. Но я всё равно лежу.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Утро добрым не бывает. Оно бывает только с кофе.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Мечта — это план, который ещё не начался.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бойся, что не получится. Бойся, что не попробуешь.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Каждый эксперт когда-то был новичком.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты не можешь вернуться и изменить начало, но можешь начать сейчас и изменить конец.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Лучший день, чтобы начать — сегодня. Худший — завтра.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Дорогу осилит идущий.", author: "Русская пословица", tag: "мотивация" },
-  { type: "quote", text: "Терпение и труд всё перетрут.", author: "Русская пословица", tag: "мотивация" },
-  { type: "quote", text: "Не имей сто рублей, а имей сто друзей.", author: "Русская пословица", tag: "жизнь" },
-  { type: "quote", text: "Семь раз отмерь — один раз отрежь.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Тише едешь — дальше будешь.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Не всё то золото, что блестит.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Лучше синица в руках, чем журавль в небе.", author: "Русская пословица", tag: "жизнь" },
-  { type: "quote", text: "Без труда не вытащишь и рыбку из пруда.", author: "Русская пословица", tag: "мотивация" },
-  { type: "quote", text: "Делу время, потехе час.", author: "Русская пословица", tag: "жизнь" },
-  { type: "quote", text: "Слово не воробей — вылетит, не поймаешь.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Глаза боятся, а руки делают.", author: "Русская пословица", tag: "мотивация" },
-  { type: "quote", text: "Не откладывай на завтра то, что можно сделать сегодня.", author: "Русская пословица", tag: "мотивация" },
-  { type: "quote", text: "Один в поле не воин.", author: "Русская пословица", tag: "жизнь" },
-  { type: "quote", text: "Повторение — мать учения.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Ученье — свет, а неученье — тьма.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Кто ищет, тот всегда найдёт.", author: "Русская пословица", tag: "мотивация" },
-  { type: "quote", text: "Не рой другому яму — сам в неё попадёшь.", author: "Русская пословица", tag: "жизнь" },
-  { type: "quote", text: "Смелость города берёт.", author: "Русская пословица", tag: "мотивация" },
-  { type: "quote", text: "Что посеешь, то и пожнёшь.", author: "Русская пословица", tag: "жизнь" },
-  { type: "quote", text: "Век живи — век учись.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Друг познаётся в беде.", author: "Русская пословица", tag: "жизнь" },
-  { type: "quote", text: "Не зная броду, не суйся в воду.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Куй железо, пока горячо.", author: "Русская пословица", tag: "мотивация" },
-  { type: "quote", text: "Дело мастера боится.", author: "Русская пословица", tag: "успех" },
-  { type: "quote", text: "В гостях хорошо, а дома лучше.", author: "Русская пословица", tag: "жизнь" },
-  { type: "quote", text: "Не всё коту масленица.", author: "Русская пословица", tag: "жизнь" },
-  { type: "quote", text: "У страха глаза велики.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Хорошо смеётся тот, кто смеётся последним.", author: "Русская пословица", tag: "жизнь" },
-  { type: "quote", text: "Будь проще — и люди к тебе потянутся.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не суди — и не судим будешь.", author: "Библия", tag: "мудрость" },
-  { type: "quote", text: "Возлюби ближнего своего, как самого себя.", author: "Библия", tag: "мудрость" },
-  { type: "quote", text: "Кто не работает, тот не ест.", author: "Библия", tag: "жизнь" },
-  { type: "quote", text: "В начале было Слово.", author: "Библия", tag: "философия" },
-  { type: "quote", text: "Всё суета сует и томление духа.", author: "Екклесиаст", tag: "философия" },
-  { type: "quote", text: "Нет ничего нового под солнцем.", author: "Екклесиаст", tag: "философия" },
-  { type: "quote", text: "Я мыслю, следовательно, существую.", author: "Рене Декарт", tag: "философия" },
-  { type: "quote", text: "Человек — это то, что он из себя делает.", author: "Жан-Поль Сартр", tag: "философия" },
-  { type: "quote", text: "Жизнь — это страдание. Страдание — это жизнь.", author: "Будда", tag: "философия" },
-  { type: "quote", text: "Всё течёт, всё меняется.", author: "Гераклит", tag: "философия" },
-  { type: "quote", text: "Нельзя войти в одну реку дважды.", author: "Гераклит", tag: "философия" },
-  { type: "quote", text: "Познай самого себя.", author: "Сократ", tag: "философия" },
-  { type: "quote", text: "Я — часть той силы, что вечно хочет зла и вечно совершает благо.", author: "Иоганн Вольфганг Гёте", tag: "философия" },
-  { type: "quote", text: "Человек — это канат, натянутый между животным и сверхчеловеком.", author: "Фридрих Ницше", tag: "философия" },
-  { type: "quote", text: "Что нас не убивает — делает нас сильнее.", author: "Фридрих Ницше", tag: "философия" },
-  { type: "quote", text: "Бог умер.", author: "Фридрих Ницше", tag: "философия" },
-  { type: "quote", text: "Ад — это другие.", author: "Жан-Поль Сартр", tag: "философия" },
-  { type: "quote", text: "Бытие определяет сознание.", author: "Карл Маркс", tag: "философия" },
-  { type: "quote", text: "Религия — опиум для народа.", author: "Карл Маркс", tag: "философия" },
-  { type: "quote", text: "Свобода — это осознанная необходимость.", author: "Бенедикт Спиноза", tag: "философия" },
-  { type: "quote", text: "Человек человеку волк.", author: "Томас Гоббс", tag: "философия" },
-  { type: "quote", text: "Знание — сила.", author: "Фрэнсис Бэкон", tag: "мудрость" },
-  { type: "quote", text: "Природа не терпит пустоты.", author: "Аристотель", tag: "философия" },
-  { type: "quote", text: "Красота спасёт мир.", author: "Фёдор Достоевский", tag: "философия" },
-  { type: "quote", text: "Человек есть тайна. Её надо разгадать.", author: "Фёдор Достоевский", tag: "философия" },
-  { type: "quote", text: "Все счастливые семьи похожи друг на друга, каждая несчастливая семья несчастлива по-своему.", author: "Лев Толстой", tag: "философия" },
-  { type: "quote", text: "Нет величия там, где нет простоты, добра и правды.", author: "Лев Толстой", tag: "мудрость" },
-  { type: "quote", text: "Если ты не можешь изменить ситуацию — измени отношение к ней.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Лучше быть одному, чем с кем попало.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не важно, что о тебе думают другие. Важно, что ты сам о себе думаешь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Улыбайся! Всем плевать на твои проблемы.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Хороший друг — это тот, кто знает о тебе всё и всё равно с тобой общается.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Иногда лучше промолчать и показаться глупцом, чем заговорить и развеять все сомнения.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Хочешь рассмешить Бога — расскажи ему о своих планах.", author: "Вуди Аллен", tag: "юмор" },
-  { type: "quote", text: "Я не боюсь смерти. Я просто не хочу присутствовать при этом событии.", author: "Вуди Аллен", tag: "юмор" },
-  { type: "quote", text: "Если хочешь узнать человека — посмотри, как он относится к тем, кто может быть ему полезен.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Человек, который никогда не ошибался, никогда не пробовал ничего нового.", author: "Эйнштейн", tag: "мотивация" },
-  { type: "quote", text: "Воображение важнее знания.", author: "Эйнштейн", tag: "философия" },
-  { type: "quote", text: "Единственная вещь, которая мешает мне учиться, — это образование.", author: "Эйнштейн", tag: "юмор" },
-  { type: "quote", text: "Всё следует упрощать до тех пор, пока это возможно, но не более того.", author: "Эйнштейн", tag: "мудрость" },
-  { type: "quote", text: "Если вы не можете объяснить это своей бабушке, вы сами не понимаете этого.", author: "Эйнштейн", tag: "мудрость" },
-  { type: "quote", text: "Наука без религии хрома. Религия без науки слепа.", author: "Эйнштейн", tag: "философия" },
-  { type: "quote", text: "Хорошо, что никто не спросит меня про мои ошибки. Все спрашивают только про успехи.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся, что не получится. Бойся, что не попробуешь.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Каждый из нас — это не то, что с нами случилось, а то, что мы сделали из этого.", author: "Карл Густав Юнг", tag: "мудрость" },
-  { type: "quote", text: "Пока ты жив — у тебя есть шанс.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Мечтай так, как будто будешь жить вечно. Живи так, как будто умрёшь сегодня.", author: "Джеймс Дин", tag: "мотивация" },
-  { type: "quote", text: "Тот, кто не помнит своего прошлого, обречён пережить его вновь.", author: "Джордж Сантаяна", tag: "мудрость" },
-  { type: "quote", text: "Не делай другому того, чего не хочешь себе.", author: "Золотое правило", tag: "мудрость" },
-  { type: "quote", text: "Лучшее — враг хорошего.", author: "Вольтер", tag: "мудрость" },
-  { type: "quote", text: "Свобода — это право делать то, что не вредит другим.", author: "Вольтер", tag: "философия" },
-  { type: "quote", text: "Если бы Бога не было, его следовало бы выдумать.", author: "Вольтер", tag: "философия" },
-  { type: "quote", text: "Я не согласен с вами, но буду до последнего вздоха защищать ваше право это говорить.", author: "Вольтер", tag: "философия" },
-  { type: "quote", text: "Человек — это звучит гордо.", author: "Максим Горький", tag: "мотивация" },
-  { type: "quote", text: "Безумству храбрых поём мы песню.", author: "Максим Горький", tag: "мотивация" },
-  { type: "quote", text: "Всегда найдётся тот, кто скажет, что это невозможно. Но это не значит, что он прав.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не позволяй никому говорить, что ты не можешь чего-то. Даже себе.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Если ты хочешь быть лучше всех — делай то, что другие не хотят.", author: "Неизвестный", tag: "успех" },
-  { type: "quote", text: "Успех — это не финальная точка, а процесс.", author: "Неизвестный", tag: "успех" },
-  { type: "quote", text: "Не бойся начинать с нуля. Ноль — это отличная точка старта.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты никогда не будешь готов. Начинай сейчас.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не откладывай мечту на завтра. Завтра может не наступить.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Лучший способ начать — перестать говорить и начать делать.", author: "Уолт Дисней", tag: "мотивация" },
-  { type: "quote", text: "Если ты можешь мечтать об этом, ты можешь этого добиться.", author: "Уолт Дисней", tag: "мотивация" },
-  { type: "quote", text: "Всё началось с мечты.", author: "Уолт Дисней", tag: "мотивация" },
-  { type: "quote", text: "Пиксель — это не ошибка. Это фича.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Программист — это машина для превращения кофе в код.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Это не баг, это фича.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Если с первого раза не получилось — перезагрузи.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Хороший код — это код, который понятен даже тебе через год.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Кто рано встаёт, тот всех бесит.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Нет ничего более постоянного, чем временное.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Когда ты думаешь, что всё идёт по плану, — ты просто забыл, что у Вселенной свой план.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не переживай о завтра. Завтра будет ещё хуже.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Всё, что ты делаешь, возвращается к тебе. Поэтому лучше делай добро и ешь печенье.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Я не умный, я просто хорошо гуглю.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Если проблему можно решить — не стоит о ней беспокоиться. Если нельзя — беспокоиться бесполезно.", author: "Далай-лама", tag: "мудрость" },
-  { type: "quote", text: "Будь тем изменением, которое ты хочешь увидеть в мире.", author: "Махатма Ганди", tag: "мотивация" },
-  { type: "quote", text: "Сначала они тебя не замечают, потом смеются над тобой, потом борются с тобой, а потом ты побеждаешь.", author: "Махатма Ганди", tag: "мотивация" },
-  { type: "quote", text: "Сила не в физической мощи, а в несгибаемой воле.", author: "Махатма Ганди", tag: "мотивация" },
-  { type: "quote", text: "Глаз за глаз — и весь мир ослепнет.", author: "Махатма Ганди", tag: "мудрость" },
-  { type: "quote", text: "Свобода ничего не стоит, если она не включает в себя свободу ошибаться.", author: "Махатма Ганди", tag: "философия" },
-  { type: "quote", text: "Слабый не может прощать. Прощение — свойство сильного.", author: "Махатма Ганди", tag: "мудрость" },
-  { type: "quote", text: "Ты должен быть тем, кем ты хочешь быть, а не тем, кем тебя хотят видеть.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не важно, как ты упал. Важно, как ты поднялся.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не ищи оправданий. Ищи возможности.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Каждый день — это новый шанс стать лучше, чем вчера.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бойся быть собой. Все остальные роли уже заняты.", author: "Оскар Уайльд", tag: "юмор" },
-  { type: "quote", text: "Будь собой. Прочие роли уже заняты.", author: "Оскар Уайльд", tag: "юмор" },
-  { type: "quote", text: "Я могу устоять против всего, кроме соблазна.", author: "Оскар Уайльд", tag: "юмор" },
-  { type: "quote", text: "Жизнь слишком важна, чтобы относиться к ней серьёзно.", author: "Оскар Уайльд", tag: "жизнь" },
-  { type: "quote", text: "Единственный способ избавиться от соблазна — поддаться ему.", author: "Оскар Уайльд", tag: "юмор" },
-  { type: "quote", text: "Не откладывай на завтра то, что можно сделать послезавтра.", author: "Оскар Уайльд", tag: "юмор" },
-  { type: "quote", text: "Я не молодой, я просто консервированный.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Не важно, сколько тебе лет. Важно, сколько ты ещё хочешь сделать.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Молодость — это недостаток, который быстро проходит.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Всё хорошее в жизни либо вредно, либо аморально, либо от него толстеют.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Если ты не можешь быть счастливым — хотя бы будь полезным.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не грусти. Улыбнись. Всем плевать.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Ты уникален. Так же, как и все остальные.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Каждый человек — это книга. Главное — не судить по обложке.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Слушай больше, говори меньше. Так ты узнаешь больше и скажешь глупостей меньше.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Лучше один раз увидеть, чем сто раз услышать.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Краткость — сестра таланта.", author: "Антон Чехов", tag: "мудрость" },
-  { type: "quote", text: "В человеке всё должно быть прекрасно: и лицо, и одежда, и душа, и мысли.", author: "Антон Чехов", tag: "мудрость" },
-  { type: "quote", text: "Если хочешь, чтобы у тебя было мало времени, — ничего не делай.", author: "Антон Чехов", tag: "жизнь" },
-  { type: "quote", text: "Не имей сто рублей, а имей сто друзей. Но лучше — и то, и другое.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Ты никогда не будешь слишком старым, чтобы поставить новую цель.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не жди подходящего момента. Создай его.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Твоя жизнь — твои правила. Не позволяй другим их писать.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Всё, что ты хочешь, лежит по ту сторону страха.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бойся падать. Бойся не подняться.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Сделай сегодня то, что сделает твоё завтра лучше.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты не обязан быть идеальным. Ты обязан быть настоящим.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не важно, кто ты сейчас. Важно, кем ты хочешь стать.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не сдавайся. Великие дела требуют времени.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Однажды ты оглянешься назад и поймёшь, что всё было не зря.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты сильнее, чем думаешь. Ты способен на большее, чем представляешь.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Жизнь — это не ожидание бури, а танец под дождём.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Счастье — это не то, что у тебя есть, а то, что ты чувствуешь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не трать время на то, что не имеет значения.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучшая месть — это огромный успех.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты не можешь остановить волны, но можешь научиться серфингу.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не всё в жизни зависит от тебя, но многое — точно.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь изменить прошлое, но можешь изменить то, как ты к нему относишься.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Иногда нужно отпустить прошлое, чтобы освободить место для будущего.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся одиночества. Оно иногда — лучший друг.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь понравиться всем. Так что и не пытайся.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не трать время на тех, кто не тратит его на тебя.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучший способ отомстить врагу — это быть счастливым.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Счастье — это когда ты не сравниваешь себя с другими.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Хочешь быть счастливым? Не сравнивай себя с другими.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не переживай о том, что о тебе думают. Они о тебе не думают.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не обязан быть сильным всё время. Иногда можно просто отдохнуть.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся быть уязвимым. Это единственный способ быть настоящим.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь — это не то, что ты получаешь, а то, что ты отдаёшь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучше быть любимым и потерять, чем никогда не любить.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь — это когда ты хочешь делать другого человека счастливым.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь приходит к тем, кто умеет ждать.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Сердце — это единственный орган, который не устаёт любить.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь — это не смотреть друг на друга, а смотреть в одном направлении.", author: "Антуан де Сент-Экзюпери", tag: "философия" },
-  { type: "quote", text: "Мы в ответе за тех, кого приручили.", author: "Антуан де Сент-Экзюпери", tag: "философия" },
-  { type: "quote", text: "Самого главного глазами не увидишь.", author: "Антуан де Сент-Экзюпери", tag: "философия" },
-  { type: "quote", text: "Жизнь — это не то, что с нами происходит, а то, как мы это воспринимаем.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не грусти, что ушло. Радуйся, что было.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Всё в жизни имеет свою цену. Даже бесплатный сыр.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Бесплатный сыр бывает только в мышеловке.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Не всё то золото, что блестит. Но золото всё равно блестит.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Если тебе кажется, что ты на дне, — помни: снизу можно только оттолкнуться.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бывает плохой погоды, бывает плохая одежда.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не важно, сколько раз ты упал. Важно, сколько раз поднялся.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты — это не твои ошибки. Ты — это то, что ты делаешь с ними.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не сравнивай своё начало с чужой серединой.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бойся идти медленно. Бойся стоять на месте.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Один шаг — это тоже прогресс.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Всё, что ни делается, — всё к лучшему. Но иногда это очень трудно понять.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не важно, что ты потерял. Важно, что ты нашёл.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Жизнь — это как поезд. Главное — успеть на свой.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся меняться. В конце концов, ты — это твоя жизнь.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Каждый день — это маленькая жизнь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не всегда можешь контролировать то, что происходит. Но ты всегда можешь контролировать свою реакцию.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не позволяй плохим дням затмить хорошие воспоминания.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Будь добр к людям. Возможно, они борются с чем-то, о чём ты не знаешь.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Счастье — это когда тебя понимают без слов.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучший способ почувствовать себя лучше — помочь кому-то другому.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Улыбка — это кривая, которая всё выпрямляет.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Не важно, как ты выглядишь. Важно, как ты себя чувствуешь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь быть всем для всех. Будь собой для тех, кто тебе важен.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся ошибаться. Ошибки — это доказательство того, что ты пытался.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Лучше сделать и пожалеть, чем не сделать и жалеть всю жизнь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Всё проходит. И это тоже пройдёт.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не важно, что ты делаешь. Важно, что ты делаешь это с любовью.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Тот, кто умеет ждать, получает больше.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не бойся одиночества. Бойся быть с тем, кто тебя не ценит.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь изменить другого человека. Но ты можешь изменить себя.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не пытайся быть лучше других. Пытайся быть лучше себя вчерашнего.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Жизнь — это то, что ты делаешь из неё.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты заслуживаешь счастья. Не забывай об этом.", author: "Неизвестный", tag: "жизнь" },
+   
 
-  // ========== ШУТКИ (300) ==========
-  { type: "joke", text: "Я не ленивый, я в режиме энергосбережения.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Если тебе кажется, что ты слишком маленький, чтобы что-то изменить — попробуй проспать с комаром в комнате.", author: "Шутка", tag: "анекдоты" },
-  { type: "joke", text: "Знание — сила, но интернет — ещё сильнее.", author: "Аноним", tag: "каламбуры" },
-  { type: "joke", text: "Оптимист видит стакан наполовину полным. Пессимист — наполовину пустым. Программист — стакан объявлен, но не инициализирован.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты путают Хэллоуин и Рождество? Потому что Oct 31 == Dec 25.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "— Доктор, у меня плохая память. — И давно это у вас? — Что именно?", author: "Анекдот", tag: "анекдоты" },
-  { type: "joke", text: "Я не толстый, я просто накапливаю энергию для зимней спячки.", author: "Народная мудрость", tag: "жизненные" },
-  { type: "joke", text: "Штирлиц шёл по улице. Мимо проехал трамвай. «Неужели?» — подумал Штирлиц.", author: "Анекдот", tag: "анекдоты" },
-  { type: "joke", text: "У программиста спрашивают: «Как пройти в библиотеку?» — «Идите прямо, на первом перекрёстке поверните налево, там будет библиотека». — «А если я не программист?» — «Тогда идите как хотите».", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "— Как дела? — Как в сказке: чем дальше, тем страшнее.", author: "Чёрный юмор", tag: "чёрный юмор" },
-  { type: "joke", text: "Оптимист — это человек, который считает, что мир не станет хуже, если он умрёт. Пессимист — что станет.", author: "Чёрный юмор", tag: "чёрный юмор" },
-  { type: "joke", text: "Я не боюсь смерти. Я просто не хочу присутствовать при этом событии.", author: "Вуди Аллен", tag: "чёрный юмор" },
-  { type: "joke", text: "— Доктор, я проживу ещё год? — Ну, если будете платить вовремя...", author: "Чёрный юмор", tag: "чёрный юмор" },
-  { type: "joke", text: "Жизнь — это болезнь, передающаяся половым путём и заканчивающаяся летальным исходом.", author: "Чёрный юмор", tag: "чёрный юмор" },
-  { type: "joke", text: "Кофе — это не напиток, это состояние души. Особенно утром в понедельник.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не просыпаюсь. Я просто открываю глаза и жду, когда придёт кофе.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Моя кровать — это магнит, а я — металл. Утром расставание даётся тяжело.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не опаздываю. Я просто появляюсь в тот момент, когда все уже поняли, что без меня скучно.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "У меня есть два режима: «всё горит» и «мне всё равно».", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не забываю. Я просто освобождаю место для новой информации.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Спорт — это здоровье. Здоровье — это жизнь. Жизнь — это спорт. Но я всё равно лежу.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Утро добрым не бывает. Оно бывает только с кофе.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Я не ленивый. Я в режиме ожидания вдохновения.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Кто рано встаёт, тот всех бесит.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Не откладывай на завтра то, что можно сделать послезавтра.", author: "Оскар Уайльд", tag: "короткие" },
-  { type: "joke", text: "Я не умный. Я просто хорошо гуглю.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Ты уникален. Так же, как и все остальные.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Не грусти. Улыбнись. Всем плевать.", author: "Неизвестный", tag: "чёрный юмор" },
-  { type: "joke", text: "Всё хорошее в жизни либо вредно, либо аморально, либо от него толстеют.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Молодость — это недостаток, который быстро проходит.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не старый. Я просто консервированный.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Век живи — век учись. И всё равно дураком помрёшь.", author: "Русская пословица", tag: "жизненные" },
-  { type: "joke", text: "Не имей сто рублей, а имей сто друзей. Но лучше — и то, и другое.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Бесплатный сыр бывает только в мышеловке. И в моём холодильнике, если я забуду его купить.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Если жизнь даёт тебе лимоны — сделай лимонад. Если даёт грабли — наступи и иди дальше.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Хорошо там, где нас нет. Но и нас там нет — так что не проверишь.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не толстый. Я просто широкий в кости. И в талии.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не ленивый. Я энергоэффективный.", author: "Неизвестный", tag: "IT-юмор" },
-  { type: "joke", text: "Это не баг. Это фича.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Если с первого раза не получилось — перезагрузи.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это машина для превращения кофе в код.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Пиксель — это не ошибка. Это фича.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Хороший код — это код, который понятен даже тебе через год.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты не ходят на природу? Потому что там нет Wi-Fi.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это человек, который решает проблему, о которой вы не знали, способом, который вы не понимаете.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Что такое программист? Это тот, кто смотрит на пустой экран и ждёт вдохновения. А потом пишет «Hello, World!» и идёт пить кофе.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты путают Хэллоуин и Рождество? Потому что Oct 31 == Dec 25.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не программист. Я просто хорошо гуглю ошибки.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Если код работает — не трогай его.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это тот, кто может объяснить, почему его код не работает, но не может объяснить, почему он работает.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "У меня есть два состояния: «всё работает» и «я не знаю, почему это работает».", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не опаздываю. Я просто загружаюсь.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Мой мозг — это браузер с 50 открытыми вкладками, и все они зависли.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не забываю. Я просто очищаю кэш.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Сон — это как перезагрузка. Иногда помогает, иногда нет.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не ленивый. Я просто в режиме ожидания.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Жизнь — это как игра. Иногда ты выигрываешь, иногда тебя кикают.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не проигрываю. Я просто учусь, как не надо делать.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Ты не можешь изменить направление ветра. Но ты можешь купить вентилятор.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не толстый. Я просто накапливаю энергию для зимней спячки.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Мой любимый вид спорта — это сон. И я в нём чемпион.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не ленивый. Я просто в режиме энергосбережения.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не опаздываю. Я просто появляюсь в тот момент, когда все уже поняли, что без меня скучно.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не забываю. Я просто освобождаю место для новой информации.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Моя кровать — это магнит. А я — металл. Утром расставание даётся тяжело.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Утро добрым не бывает. Оно бывает только с кофе.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Я не ленивый. Я в режиме ожидания вдохновения.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Кто рано встаёт, тот всех бесит.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Не откладывай на завтра то, что можно сделать послезавтра.", author: "Оскар Уайльд", tag: "короткие" },
-  { type: "joke", text: "Я не умный. Я просто хорошо гуглю.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Ты уникален. Так же, как и все остальные.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Не грусти. Улыбнись. Всем плевать.", author: "Неизвестный", tag: "чёрный юмор" },
-  { type: "joke", text: "Всё хорошее в жизни либо вредно, либо аморально, либо от него толстеют.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Молодость — это недостаток, который быстро проходит.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не старый. Я просто консервированный.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Век живи — век учись. И всё равно дураком помрёшь.", author: "Русская пословица", tag: "жизненные" },
-  { type: "joke", text: "Не имей сто рублей, а имей сто друзей. Но лучше — и то, и другое.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Бесплатный сыр бывает только в мышеловке. И в моём холодильнике, если я забуду его купить.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Если жизнь даёт тебе лимоны — сделай лимонад. Если даёт грабли — наступи и иди дальше.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Хорошо там, где нас нет. Но и нас там нет — так что не проверишь.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не толстый. Я просто широкий в кости. И в талии.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не ленивый. Я энергоэффективный.", author: "Неизвестный", tag: "IT-юмор" },
-  { type: "joke", text: "Это не баг. Это фича.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Если с первого раза не получилось — перезагрузи.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это машина для превращения кофе в код.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Пиксель — это не ошибка. Это фича.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Хороший код — это код, который понятен даже тебе через год.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты не ходят на природу? Потому что там нет Wi-Fi.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это человек, который решает проблему, о которой вы не знали, способом, который вы не понимаете.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Что такое программист? Это тот, кто смотрит на пустой экран и ждёт вдохновения. А потом пишет «Hello, World!» и идёт пить кофе.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты путают Хэллоуин и Рождество? Потому что Oct 31 == Dec 25.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не программист. Я просто хорошо гуглю ошибки.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Если код работает — не трогай его.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это тот, кто может объяснить, почему его код не работает, но не может объяснить, почему он работает.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "У меня есть два состояния: «всё работает» и «я не знаю, почему это работает».", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не опаздываю. Я просто загружаюсь.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Мой мозг — это браузер с 50 открытыми вкладками, и все они зависли.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не забываю. Я просто очищаю кэш.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Сон — это как перезагрузка. Иногда помогает, иногда нет.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не ленивый. Я просто в режиме ожидания.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Жизнь — это как игра. Иногда ты выигрываешь, иногда тебя кикают.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не проигрываю. Я просто учусь, как не надо делать.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Ты не можешь изменить направление ветра. Но ты можешь купить вентилятор.", author: "Неизвестный", tag: "жизненные" },
-  // ========== БЛОК 2: ЦИТАТЫ (150) ==========
-  { type: "quote", text: "Единственный способ сделать работу хорошо — делать её с любовью.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бойся, что не получится. Бойся, что не попробуешь.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Твоя жизнь — это твоя ответственность. Никто не придёт и не сделает её за тебя.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Если ты не идёшь вперёд, ты идёшь назад.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Сделай сегодня то, что приблизит тебя к мечте.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не трать время на сожаления. Начни действовать прямо сейчас.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты не можешь вернуть вчерашний день, но можешь сделать сегодняшний лучше.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ошибки — это не провал, это опыт.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Секрет успеха — начать.", author: "Неизвестный", tag: "успех" },
-  { type: "quote", text: "Каждый эксперт когда-то был новичком.", author: "Неизвестный", tag: "успех" },
-  { type: "quote", text: "Дисциплина важнее мотивации.", author: "Неизвестный", tag: "успех" },
-  { type: "quote", text: "Ты не обязан быть идеальным. Ты обязан быть настоящим.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Жизнь — это не ожидание бури, а танец под дождём.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Счастье — это не то, что у тебя есть, а то, что ты чувствуешь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не трать время на то, что не имеет значения.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучшая месть — это огромный успех.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь остановить волны, но можешь научиться серфингу.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не всё в жизни зависит от тебя, но многое — точно.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь изменить прошлое, но можешь изменить то, как ты к нему относишься.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Иногда нужно отпустить прошлое, чтобы освободить место для будущего.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся одиночества. Оно иногда — лучший друг.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь понравиться всем. Так что и не пытайся.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не трать время на тех, кто не тратит его на тебя.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучший способ отомстить врагу — это быть счастливым.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Счастье — это когда ты не сравниваешь себя с другими.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Хочешь быть счастливым? Не сравнивай себя с другими.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не переживай о том, что о тебе думают. Они о тебе не думают.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не обязан быть сильным всё время. Иногда можно просто отдохнуть.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся быть уязвимым. Это единственный способ быть настоящим.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь — это не то, что ты получаешь, а то, что ты отдаёшь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучше быть любимым и потерять, чем никогда не любить.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь — это когда ты хочешь делать другого человека счастливым.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь приходит к тем, кто умеет ждать.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Сердце — это единственный орган, который не устаёт любить.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь — это не смотреть друг на друга, а смотреть в одном направлении.", author: "Антуан де Сент-Экзюпери", tag: "философия" },
-  { type: "quote", text: "Мы в ответе за тех, кого приручили.", author: "Антуан де Сент-Экзюпери", tag: "философия" },
-  { type: "quote", text: "Самого главного глазами не увидишь.", author: "Антуан де Сент-Экзюпери", tag: "философия" },
-  { type: "quote", text: "Жизнь — это не то, что с нами происходит, а то, как мы это воспринимаем.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не грусти, что ушло. Радуйся, что было.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Всё в жизни имеет свою цену. Даже бесплатный сыр.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Бесплатный сыр бывает только в мышеловке.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Не всё то золото, что блестит. Но золото всё равно блестит.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Если тебе кажется, что ты на дне, — помни: снизу можно только оттолкнуться.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бывает плохой погоды, бывает плохая одежда.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не важно, сколько раз ты упал. Важно, сколько раз поднялся.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты — это не твои ошибки. Ты — это то, что ты делаешь с ними.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не сравнивай своё начало с чужой серединой.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бойся идти медленно. Бойся стоять на месте.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Один шаг — это тоже прогресс.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Всё, что ни делается, — всё к лучшему. Но иногда это очень трудно понять.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не важно, что ты потерял. Важно, что ты нашёл.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Жизнь — это как поезд. Главное — успеть на свой.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся меняться. В конце концов, ты — это твоя жизнь.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Каждый день — это маленькая жизнь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не всегда можешь контролировать то, что происходит. Но ты всегда можешь контролировать свою реакцию.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не позволяй плохим дням затмить хорошие воспоминания.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Будь добр к людям. Возможно, они борются с чем-то, о чём ты не знаешь.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Счастье — это когда тебя понимают без слов.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучший способ почувствовать себя лучше — помочь кому-то другому.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Улыбка — это кривая, которая всё выпрямляет.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Не важно, как ты выглядишь. Важно, как ты себя чувствуешь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь быть всем для всех. Будь собой для тех, кто тебе важен.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся ошибаться. Ошибки — это доказательство того, что ты пытался.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Лучше сделать и пожалеть, чем не сделать и жалеть всю жизнь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Всё проходит. И это тоже пройдёт.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не важно, что ты делаешь. Важно, что ты делаешь это с любовью.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Тот, кто умеет ждать, получает больше.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не бойся одиночества. Бойся быть с тем, кто тебя не ценит.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь изменить другого человека. Но ты можешь изменить себя.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не пытайся быть лучше других. Пытайся быть лучше себя вчерашнего.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Жизнь — это то, что ты делаешь из неё.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты заслуживаешь счастья. Не забывай об этом.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Единственный способ сделать работу хорошо — делать её с любовью.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бойся, что не получится. Бойся, что не попробуешь.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Твоя жизнь — это твоя ответственность. Никто не придёт и не сделает её за тебя.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Если ты не идёшь вперёд, ты идёшь назад.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Сделай сегодня то, что приблизит тебя к мечте.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не трать время на сожаления. Начни действовать прямо сейчас.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты не можешь вернуть вчерашний день, но можешь сделать сегодняшний лучше.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ошибки — это не провал, это опыт.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Секрет успеха — начать.", author: "Неизвестный", tag: "успех" },
-  { type: "quote", text: "Каждый эксперт когда-то был новичком.", author: "Неизвестный", tag: "успех" },
-  { type: "quote", text: "Дисциплина важнее мотивации.", author: "Неизвестный", tag: "успех" },
-  { type: "quote", text: "Ты не обязан быть идеальным. Ты обязан быть настоящим.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Жизнь — это не ожидание бури, а танец под дождём.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Счастье — это не то, что у тебя есть, а то, что ты чувствуешь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не трать время на то, что не имеет значения.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучшая месть — это огромный успех.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь остановить волны, но можешь научиться серфингу.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не всё в жизни зависит от тебя, но многое — точно.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь изменить прошлое, но можешь изменить то, как ты к нему относишься.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Иногда нужно отпустить прошлое, чтобы освободить место для будущего.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся одиночества. Оно иногда — лучший друг.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь понравиться всем. Так что и не пытайся.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не трать время на тех, кто не тратит его на тебя.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучший способ отомстить врагу — это быть счастливым.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Счастье — это когда ты не сравниваешь себя с другими.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Хочешь быть счастливым? Не сравнивай себя с другими.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не переживай о том, что о тебе думают. Они о тебе не думают.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не обязан быть сильным всё время. Иногда можно просто отдохнуть.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся быть уязвимым. Это единственный способ быть настоящим.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь — это не то, что ты получаешь, а то, что ты отдаёшь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучше быть любимым и потерять, чем никогда не любить.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь — это когда ты хочешь делать другого человека счастливым.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь приходит к тем, кто умеет ждать.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Сердце — это единственный орган, который не устаёт любить.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Любовь — это не смотреть друг на друга, а смотреть в одном направлении.", author: "Антуан де Сент-Экзюпери", tag: "философия" },
-  { type: "quote", text: "Мы в ответе за тех, кого приручили.", author: "Антуан де Сент-Экзюпери", tag: "философия" },
-  { type: "quote", text: "Самого главного глазами не увидишь.", author: "Антуан де Сент-Экзюпери", tag: "философия" },
-  { type: "quote", text: "Жизнь — это не то, что с нами происходит, а то, как мы это воспринимаем.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не грусти, что ушло. Радуйся, что было.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Всё в жизни имеет свою цену. Даже бесплатный сыр.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Бесплатный сыр бывает только в мышеловке.", author: "Русская пословица", tag: "мудрость" },
-  { type: "quote", text: "Не всё то золото, что блестит. Но золото всё равно блестит.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Если тебе кажется, что ты на дне, — помни: снизу можно только оттолкнуться.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бывает плохой погоды, бывает плохая одежда.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не важно, сколько раз ты упал. Важно, сколько раз поднялся.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Ты — это не твои ошибки. Ты — это то, что ты делаешь с ними.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не сравнивай своё начало с чужой серединой.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Не бойся идти медленно. Бойся стоять на месте.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Один шаг — это тоже прогресс.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Всё, что ни делается, — всё к лучшему. Но иногда это очень трудно понять.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не важно, что ты потерял. Важно, что ты нашёл.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Жизнь — это как поезд. Главное — успеть на свой.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся меняться. В конце концов, ты — это твоя жизнь.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Каждый день — это маленькая жизнь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не всегда можешь контролировать то, что происходит. Но ты всегда можешь контролировать свою реакцию.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не позволяй плохим дням затмить хорошие воспоминания.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Будь добр к людям. Возможно, они борются с чем-то, о чём ты не знаешь.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Счастье — это когда тебя понимают без слов.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Лучший способ почувствовать себя лучше — помочь кому-то другому.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Улыбка — это кривая, которая всё выпрямляет.", author: "Неизвестный", tag: "юмор" },
-  { type: "quote", text: "Не важно, как ты выглядишь. Важно, как ты себя чувствуешь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь быть всем для всех. Будь собой для тех, кто тебе важен.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Не бойся ошибаться. Ошибки — это доказательство того, что ты пытался.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Лучше сделать и пожалеть, чем не сделать и жалеть всю жизнь.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Всё проходит. И это тоже пройдёт.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не важно, что ты делаешь. Важно, что ты делаешь это с любовью.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Тот, кто умеет ждать, получает больше.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не бойся одиночества. Бойся быть с тем, кто тебя не ценит.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты не можешь изменить другого человека. Но ты можешь изменить себя.", author: "Неизвестный", tag: "мудрость" },
-  { type: "quote", text: "Не пытайся быть лучше других. Пытайся быть лучше себя вчерашнего.", author: "Неизвестный", tag: "мотивация" },
-  { type: "quote", text: "Жизнь — это то, что ты делаешь из неё.", author: "Неизвестный", tag: "жизнь" },
-  { type: "quote", text: "Ты заслуживаешь счастья. Не забывай об этом.", author: "Неизвестный", tag: "жизнь" },
-
-  // ========== БЛОК 2: ШУТКИ (150) ==========
-  { type: "joke", text: "Я не ленивый, я в режиме энергосбережения.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Если тебе кажется, что ты слишком маленький, чтобы что-то изменить — попробуй проспать с комаром в комнате.", author: "Шутка", tag: "анекдоты" },
-  { type: "joke", text: "Знание — сила, но интернет — ещё сильнее.", author: "Аноним", tag: "каламбуры" },
-  { type: "joke", text: "Оптимист видит стакан наполовину полным. Пессимист — наполовину пустым. Программист — стакан объявлен, но не инициализирован.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты путают Хэллоуин и Рождество? Потому что Oct 31 == Dec 25.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "— Доктор, у меня плохая память. — И давно это у вас? — Что именно?", author: "Анекдот", tag: "анекдоты" },
-  { type: "joke", text: "Я не толстый, я просто накапливаю энергию для зимней спячки.", author: "Народная мудрость", tag: "жизненные" },
-  { type: "joke", text: "Штирлиц шёл по улице. Мимо проехал трамвай. «Неужели?» — подумал Штирлиц.", author: "Анекдот", tag: "анекдоты" },
-  { type: "joke", text: "У программиста спрашивают: «Как пройти в библиотеку?» — «Идите прямо, на первом перекрёстке поверните налево, там будет библиотека». — «А если я не программист?» — «Тогда идите как хотите».", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "— Как дела? — Как в сказке: чем дальше, тем страшнее.", author: "Чёрный юмор", tag: "чёрный юмор" },
-  { type: "joke", text: "Оптимист — это человек, который считает, что мир не станет хуже, если он умрёт. Пессимист — что станет.", author: "Чёрный юмор", tag: "чёрный юмор" },
-  { type: "joke", text: "Я не боюсь смерти. Я просто не хочу присутствовать при этом событии.", author: "Вуди Аллен", tag: "чёрный юмор" },
-  { type: "joke", text: "— Доктор, я проживу ещё год? — Ну, если будете платить вовремя...", author: "Чёрный юмор", tag: "чёрный юмор" },
-  { type: "joke", text: "Жизнь — это болезнь, передающаяся половым путём и заканчивающаяся летальным исходом.", author: "Чёрный юмор", tag: "чёрный юмор" },
-  { type: "joke", text: "Кофе — это не напиток, это состояние души. Особенно утром в понедельник.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не просыпаюсь. Я просто открываю глаза и жду, когда придёт кофе.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Моя кровать — это магнит, а я — металл. Утром расставание даётся тяжело.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не опаздываю. Я просто появляюсь в тот момент, когда все уже поняли, что без меня скучно.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "У меня есть два режима: «всё горит» и «мне всё равно».", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не забываю. Я просто освобождаю место для новой информации.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Спорт — это здоровье. Здоровье — это жизнь. Жизнь — это спорт. Но я всё равно лежу.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Утро добрым не бывает. Оно бывает только с кофе.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Я не ленивый. Я в режиме ожидания вдохновения.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Кто рано встаёт, тот всех бесит.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Не откладывай на завтра то, что можно сделать послезавтра.", author: "Оскар Уайльд", tag: "короткие" },
-  { type: "joke", text: "Я не умный. Я просто хорошо гуглю.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Ты уникален. Так же, как и все остальные.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Не грусти. Улыбнись. Всем плевать.", author: "Неизвестный", tag: "чёрный юмор" },
-  { type: "joke", text: "Всё хорошее в жизни либо вредно, либо аморально, либо от него толстеют.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Молодость — это недостаток, который быстро проходит.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не старый. Я просто консервированный.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Век живи — век учись. И всё равно дураком помрёшь.", author: "Русская пословица", tag: "жизненные" },
-  { type: "joke", text: "Не имей сто рублей, а имей сто друзей. Но лучше — и то, и другое.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Бесплатный сыр бывает только в мышеловке. И в моём холодильнике, если я забуду его купить.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Если жизнь даёт тебе лимоны — сделай лимонад. Если даёт грабли — наступи и иди дальше.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Хорошо там, где нас нет. Но и нас там нет — так что не проверишь.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не толстый. Я просто широкий в кости. И в талии.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не ленивый. Я энергоэффективный.", author: "Неизвестный", tag: "IT-юмор" },
-  { type: "joke", text: "Это не баг. Это фича.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Если с первого раза не получилось — перезагрузи.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это машина для превращения кофе в код.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Пиксель — это не ошибка. Это фича.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Хороший код — это код, который понятен даже тебе через год.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты не ходят на природу? Потому что там нет Wi-Fi.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это человек, который решает проблему, о которой вы не знали, способом, который вы не понимаете.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Что такое программист? Это тот, кто смотрит на пустой экран и ждёт вдохновения. А потом пишет «Hello, World!» и идёт пить кофе.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты путают Хэллоуин и Рождество? Потому что Oct 31 == Dec 25.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не программист. Я просто хорошо гуглю ошибки.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Если код работает — не трогай его.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это тот, кто может объяснить, почему его код не работает, но не может объяснить, почему он работает.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "У меня есть два состояния: «всё работает» и «я не знаю, почему это работает».", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не опаздываю. Я просто загружаюсь.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Мой мозг — это браузер с 50 открытыми вкладками, и все они зависли.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не забываю. Я просто очищаю кэш.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Сон — это как перезагрузка. Иногда помогает, иногда нет.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не ленивый. Я просто в режиме ожидания.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Жизнь — это как игра. Иногда ты выигрываешь, иногда тебя кикают.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не проигрываю. Я просто учусь, как не надо делать.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Ты не можешь изменить направление ветра. Но ты можешь купить вентилятор.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не толстый. Я просто накапливаю энергию для зимней спячки.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Мой любимый вид спорта — это сон. И я в нём чемпион.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не ленивый. Я просто в режиме энергосбережения.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не опаздываю. Я просто появляюсь в тот момент, когда все уже поняли, что без меня скучно.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не забываю. Я просто освобождаю место для новой информации.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Моя кровать — это магнит. А я — металл. Утром расставание даётся тяжело.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Утро добрым не бывает. Оно бывает только с кофе.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Я не ленивый. Я в режиме ожидания вдохновения.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Кто рано встаёт, тот всех бесит.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Не откладывай на завтра то, что можно сделать послезавтра.", author: "Оскар Уайльд", tag: "короткие" },
-  { type: "joke", text: "Я не умный. Я просто хорошо гуглю.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Ты уникален. Так же, как и все остальные.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Не грусти. Улыбнись. Всем плевать.", author: "Неизвестный", tag: "чёрный юмор" },
-  { type: "joke", text: "Всё хорошее в жизни либо вредно, либо аморально, либо от него толстеют.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Молодость — это недостаток, который быстро проходит.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не старый. Я просто консервированный.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Век живи — век учись. И всё равно дураком помрёшь.", author: "Русская пословица", tag: "жизненные" },
-  { type: "joke", text: "Не имей сто рублей, а имей сто друзей. Но лучше — и то, и другое.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Бесплатный сыр бывает только в мышеловке. И в моём холодильнике, если я забуду его купить.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Если жизнь даёт тебе лимоны — сделай лимонад. Если даёт грабли — наступи и иди дальше.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Хорошо там, где нас нет. Но и нас там нет — так что не проверишь.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не толстый. Я просто широкий в кости. И в талии.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не ленивый. Я энергоэффективный.", author: "Неизвестный", tag: "IT-юмор" },
-  { type: "joke", text: "Это не баг. Это фича.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Если с первого раза не получилось — перезагрузи.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это машина для превращения кофе в код.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Пиксель — это не ошибка. Это фича.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Хороший код — это код, который понятен даже тебе через год.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты не ходят на природу? Потому что там нет Wi-Fi.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это человек, который решает проблему, о которой вы не знали, способом, который вы не понимаете.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Что такое программист? Это тот, кто смотрит на пустой экран и ждёт вдохновения. А потом пишет «Hello, World!» и идёт пить кофе.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты путают Хэллоуин и Рождество? Потому что Oct 31 == Dec 25.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не программист. Я просто хорошо гуглю ошибки.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Если код работает — не трогай его.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это тот, кто может объяснить, почему его код не работает, но не может объяснить, почему он работает.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "У меня есть два состояния: «всё работает» и «я не знаю, почему это работает».", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не опаздываю. Я просто загружаюсь.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Мой мозг — это браузер с 50 открытыми вкладками, и все они зависли.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не забываю. Я просто очищаю кэш.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Сон — это как перезагрузка. Иногда помогает, иногда нет.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не ленивый. Я просто в режиме ожидания.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Жизнь — это как игра. Иногда ты выигрываешь, иногда тебя кикают.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не проигрываю. Я просто учусь, как не надо делать.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Ты не можешь изменить направление ветра. Но ты можешь купить вентилятор.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не толстый. Я просто накапливаю энергию для зимней спячки.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Мой любимый вид спорта — это сон. И я в нём чемпион.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не ленивый. Я просто в режиме энергосбережения.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не опаздываю. Я просто появляюсь в тот момент, когда все уже поняли, что без меня скучно.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не забываю. Я просто освобождаю место для новой информации.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Моя кровать — это магнит. А я — металл. Утром расставание даётся тяжело.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Утро добрым не бывает. Оно бывает только с кофе.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Я не ленивый. Я в режиме ожидания вдохновения.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Кто рано встаёт, тот всех бесит.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Не откладывай на завтра то, что можно сделать послезавтра.", author: "Оскар Уайльд", tag: "короткие" },
-  { type: "joke", text: "Я не умный. Я просто хорошо гуглю.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Ты уникален. Так же, как и все остальные.", author: "Неизвестный", tag: "короткие" },
-  { type: "joke", text: "Не грусти. Улыбнись. Всем плевать.", author: "Неизвестный", tag: "чёрный юмор" },
-  { type: "joke", text: "Всё хорошее в жизни либо вредно, либо аморально, либо от него толстеют.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Молодость — это недостаток, который быстро проходит.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не старый. Я просто консервированный.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Век живи — век учись. И всё равно дураком помрёшь.", author: "Русская пословица", tag: "жизненные" },
-  { type: "joke", text: "Не имей сто рублей, а имей сто друзей. Но лучше — и то, и другое.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Бесплатный сыр бывает только в мышеловке. И в моём холодильнике, если я забуду его купить.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Если жизнь даёт тебе лимоны — сделай лимонад. Если даёт грабли — наступи и иди дальше.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Хорошо там, где нас нет. Но и нас там нет — так что не проверишь.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не толстый. Я просто широкий в кости. И в талии.", author: "Неизвестный", tag: "жизненные" },
-  { type: "joke", text: "Я не ленивый. Я энергоэффективный.", author: "Неизвестный", tag: "IT-юмор" },
-  { type: "joke", text: "Это не баг. Это фича.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Если с первого раза не получилось — перезагрузи.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это машина для превращения кофе в код.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Пиксель — это не ошибка. Это фича.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Хороший код — это код, который понятен даже тебе через год.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты не ходят на природу? Потому что там нет Wi-Fi.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это человек, который решает проблему, о которой вы не знали, способом, который вы не понимаете.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Что такое программист? Это тот, кто смотрит на пустой экран и ждёт вдохновения. А потом пишет «Hello, World!» и идёт пить кофе.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Почему программисты путают Хэллоуин и Рождество? Потому что Oct 31 == Dec 25.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не программист. Я просто хорошо гуглю ошибки.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Если код работает — не трогай его.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Программист — это тот, кто может объяснить, почему его код не работает, но не может объяснить, почему он работает.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "У меня есть два состояния: «всё работает» и «я не знаю, почему это работает».", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не опаздываю. Я просто загружаюсь.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Мой мозг — это браузер с 50 открытыми вкладками, и все они зависли.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не забываю. Я просто очищаю кэш.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Сон — это как перезагрузка. Иногда помогает, иногда нет.", author: "IT-фольклор", tag: "IT-юмор" },
-  { type: "joke", text: "Я не ленивый. Я просто в режиме ожидания.", author: "IT-фольклор", tag: "IT-юмор" },
-];
 
     const CATEGORIES = {
       quote: ["мотивация", "жизнь", "мудрость", "философия", "успех", "юмор"],
@@ -1821,6 +1411,7 @@
     // 3. СОСТОЯНИЕ
     // ==================================================
     let userItems   = loadFromStorage("userItems", []);
+    let cloudQuotes = [];
     let favorites   = loadFromStorage("favorites", []);
     let viewedCount = Number(localStorage.getItem("viewedCount")) || 0;
     let quoteStats  = loadFromStorage("quoteStats", {});
@@ -1910,8 +1501,7 @@
     }
 
     function itemKey(q) { return q.type + "|" + q.text + "|" + (q.author || ""); }
-    function getAllItems() { return baseQuotes.concat(userItems); }
-
+    function getAllItems() { return (window.BASE_QUOTES || []).concat(userItems, cloudQuotes); }
     function getPool() {
       let pool = getAllItems();
       if (currentMode !== "all") pool = pool.filter(x => x.type === currentMode);
@@ -2482,7 +2072,7 @@
     closeAddBtn.addEventListener("click", () => { closePanel(addPanel); playPanelClose(); });
     addPanel.addEventListener("click", (e) => { if (e.target === addPanel) { closePanel(addPanel); playPanelClose(); } });
 
-    addForm.addEventListener("submit", (e) => {
+    addForm.addEventListener("submit",async (e) => {
       e.preventDefault();
       const type = addTypeEl.value;
       const text = addTextEl.value.trim();
@@ -2514,9 +2104,21 @@
         }
         showToast("Обновлено!");
       } else {
-        userItems.push({ type, text, author: author || "", tag, source: "user" });
-        saveToStorage("userItems", userItems);
-        showToast("Добавлено!");
+       if (window.FIREBASE_FUNCS) {
+  const { collection, addDoc, serverTimestamp } = window.FIREBASE_FUNCS;
+  await addDoc(collection(window.FIREBASE_DB, "pending"), {
+    type,
+    text,
+    author: author || "",
+    tag,
+    createdAt: serverTimestamp()
+  });
+  showToast("Цитата отправлена на модерацию!");
+} else {
+  userItems.push({ type, text, author: author || "", tag, source: "user" });
+  saveToStorage("userItems", userItems);
+  showToast("Добавлено локально");
+}
       }
 
       editIndexEl.value = "-1";
@@ -2686,7 +2288,27 @@
         showNextItem();
       }
     });
-
+async function loadCloudQuotes() {
+  if (!window.FIREBASE_FUNCS) return;
+  const { collection, getDocs } = window.FIREBASE_FUNCS;
+  try {
+    const snap = await getDocs(collection(window.FIREBASE_DB, "quotes"));
+    cloudQuotes = [];
+    snap.forEach(doc => {
+      const d = doc.data();
+      cloudQuotes.push({
+        type: d.type,
+        text: d.text,
+        author: d.author || "",
+        tag: d.tag || "жизнь",
+        source: "cloud"
+      });
+    });
+    showNextItem();
+  } catch (e) {
+    console.error("Ошибка загрузки облачных цитат:", e);
+  }
+}
     // ==================================================
     // 19. ИНИЦИАЛИЗАЦИЯ
     // ==================================================
@@ -2727,6 +2349,7 @@
     }
     showNextItem();
     initSlider();
+loadCloudQuotes();
     // ==================================================
     // ОЧИСТКА ОТ ДУБЛЕЙ
     // ==================================================
@@ -2748,7 +2371,76 @@
     
     // Перезапускаем показ, чтобы применить очистку
     showNextItem();
-  </script>
+      // ==================================================
+    // КАСТОМНЫЕ СЕЛЕКТЫ (Тип и Категория)
+    // ==================================================
+    function initCustomSelect(selectEl) {
+      const trigger = selectEl.querySelector(".custom-select-trigger");
+      const optionsContainer = selectEl.querySelector(".custom-select-options");
+      const hiddenInput = document.getElementById(
+        selectEl.id === "custom-type" ? "add-type" : "add-tag"
+      );
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.querySelectorAll(".custom-select.open").forEach(s => {
+          if (s !== selectEl) s.classList.remove("open");
+        });
+        selectEl.classList.toggle("open");
+      });
+
+      optionsContainer.addEventListener("click", (e) => {
+        const option = e.target.closest(".custom-option");
+        if (!option) return;
+        const value = option.dataset.value;
+        hiddenInput.value = value;
+        trigger.textContent = option.textContent;
+        selectEl.dataset.value = value;
+        selectEl.classList.remove("open");
+        optionsContainer.querySelectorAll(".custom-option").forEach(o => {
+          o.classList.toggle("selected", o.dataset.value === value);
+        });
+        if (selectEl.id === "custom-type") {
+          updateAuthorField();
+          fillTagOptions(value);
+        }
+      });
+    }
+
+    function initAllCustomSelects() {
+      document.querySelectorAll(".custom-select").forEach(initCustomSelect);
+      document.addEventListener("click", () => {
+        document.querySelectorAll(".custom-select.open").forEach(s => s.classList.remove("open"));
+      });
+    }
+
+    function fillTagOptions(type, selected) {
+      const optionsContainer = document.getElementById("custom-tag-options");
+      const customTag = document.getElementById("custom-tag");
+      const hiddenTag = document.getElementById("add-tag");
+      const trigger = customTag.querySelector(".custom-select-trigger");
+
+      optionsContainer.innerHTML = "";
+      const tags = CATEGORIES[type] || [];
+
+      tags.forEach(tag => {
+        const opt = document.createElement("div");
+        opt.className = "custom-option" + (tag === selected ? " selected" : "");
+        opt.dataset.value = tag;
+        opt.textContent = tag.charAt(0).toUpperCase() + tag.slice(1);
+        optionsContainer.appendChild(opt);
+      });
+
+      const defaultTag = selected || tags[0] || "";
+      hiddenTag.value = defaultTag;
+      customTag.dataset.value = defaultTag;
+      trigger.textContent = defaultTag.charAt(0).toUpperCase() + defaultTag.slice(1);
+    }
+
+    // Запуск после инициализации
+    initAllCustomSelects();
+    fillTagOptions("quote");
+</script>
 
 </body>
 </html>
