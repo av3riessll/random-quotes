@@ -2349,28 +2349,18 @@ async function loadCloudQuotes() {
     }
     showNextItem();
     initSlider();
-setTimeout(loadCloudQuotes, 1500);
-    // ==================================================
-    // ОЧИСТКА ОТ ДУБЛЕЙ
     // ==================================================
     // Мы переопределяем функцию getAllItems, чтобы она не брала дубликаты
-    const originalGetAllItems = getAllItems;
-    getAllItems = function() {
-      const items = originalGetAllItems();
-      const unique = [];
-      const seen = new Set();
-      for (const item of items) {
-        const key = item.type + "|" + item.text.toLowerCase().trim() + "|" + (item.author || "").toLowerCase().trim();
-        if (!seen.has(key)) {
-          seen.add(key);
-          unique.push(item);
-        }
-      }
-      return unique;
-    };
-    
-    // Перезапускаем показ, чтобы применить очистку
-    showNextItem();
+   // Ждём, пока Firebase загрузится, потом грузим облачные цитаты
+(function waitForFirebase(attempts = 0) {
+  if (window.FIREBASE_FUNCS && window.FIREBASE_DB) {
+    loadCloudQuotes();
+  } else if (attempts < 50) {
+    setTimeout(() => waitForFirebase(attempts + 1), 200);
+  } else {
+    console.error("Firebase не загрузился за 10 секунд");
+  }
+})();
       // ==================================================
     // КАСТОМНЫЕ СЕЛЕКТЫ (Тип и Категория)
     // ==================================================
