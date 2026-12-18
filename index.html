@@ -1311,8 +1311,7 @@
   <script src="quotes.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getFirestore, collection, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
+   import { getFirestore, collection, getDocs, addDoc, serverTimestamp, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
     const firebaseConfig = {
       apiKey: "AIzaSyAo6_Y5t5XtF5gFX6PEUqJUAwLzYtoMqLo",
       authDomain: "quotes-app-86ddb.firebaseapp.com",
@@ -1326,7 +1325,7 @@
     const db = getFirestore(app);
 
     window.FIREBASE_DB = db;
-    window.FIREBASE_FUNCS = { collection, getDocs, addDoc, serverTimestamp };
+    window.FIREBASE_FUNCS = { collection, getDocs, addDoc, serverTimestamp, deleteDoc, doc };
   </script>
   
 <script>
@@ -1412,6 +1411,11 @@
     // ==================================================
     let userItems   = loadFromStorage("userItems", []);
     let cloudQuotes = [];
+    let userId = localStorage.getItem("userId");
+if (!userId) {
+  userId = "user_" + Math.random().toString(36).slice(2) + Date.now();
+  localStorage.setItem("userId", userId);
+}
     let favorites   = loadFromStorage("favorites", []);
     let viewedCount = Number(localStorage.getItem("viewedCount")) || 0;
     let quoteStats  = loadFromStorage("quoteStats", {});
@@ -1874,10 +1878,10 @@
     // 11. МОИ
     // ==================================================
 function renderMineList() {
-  // Показываем и локальные, и облачные цитаты
+  const myCloud = cloudQuotes.filter(x => x.userId === userId);
   const allMine = [
     ...userItems.map(x => ({ ...x, _source: "local" })),
-    ...cloudQuotes.map(x => ({ ...x, _source: "cloud" }))
+    ...myCloud.map(x => ({ ...x, _source: "cloud" }))
   ];
 
   if (allMine.length === 0) {
@@ -1896,45 +1900,63 @@ function renderMineList() {
         <span class="fav-item-author">— ${item.author || "без автора"} · ${item.tag} · ${item.type === "quote" ? "цитата" : "шутка"}${isCloud ? " · из облака" : ""}</span>
       </div>
       <div class="item-actions">
-        ${isCloud ? "" : `<button class="fav-edit" data-index="${i}" title="Редактировать">✏️</button>`}
-        ${isCloud ? "" : `<button class="fav-remove" data-index="${i}" title="Удалить">✕</button>`}
+        ${isCloud ? `<button class="fav-remove" data-cloud-id="${i}" title="Удалить">✕</button>` : `<button class="fav-edit" data-index="${i}" title="Редактировать">✏️</button><button class="fav-remove" data-index="${i}" title="Удалить">✕</button>`}
       </div>
     `;
     mineListEl.appendChild(el);
   });
 
-  // Обработчики для локальных (редактирование и удаление)
+  // Обработчики для локальных
   mineListEl.querySelectorAll(".fav-edit").forEach(btn => {
     btn.addEventListener("click", (e) => {
       const idx = Number(e.currentTarget.dataset.index);
-      // idx здесь — индекс в allMine, но редактировать можно только локальные
-      const item = allMine[idx];
-      if (item._source === "local") {
-        const localIdx = userItems.findIndex(q => itemKey(q) === itemKey(item));
-        if (localIdx >= 0) openEditForm(localIdx);
-      }
+      const localIdx = userItems.findIndex(q => itemKey(q) === itemKey(allMine[idx]));
+      if (localIdx >= 0) openEditForm(localIdx);
     });
   });
 
-  mineListEl.querySelectorAll(".fav-remove").forEach(btn => {
+  mineListEl.querySelectorAll(".fav-remove[data-index]").forEach(btn => {
     btn.addEventListener("click", (e) => {
       const idx = Number(e.currentTarget.dataset.index);
-      const item = allMine[idx];
-      if (item._source === "local") {
-        const removed = userItems[idx];
-        userItems.splice(idx, 1);
-        saveToStorage("userItems", userItems);
-        favorites = favorites.filter(f => itemKey(f) !== itemKey(removed));
-        saveToStorage("favorites", favorites);
-        updateFavHeart();
-        renderMineList();
-        remainingKeys = [];
-        showToast("Удалено");
+      const removed = userItems[idx];
+      userItems.splice(idx, 1);
+      saveToStorage("userItems", userItems);
+      favorites = favorites.filter(f => itemKey(f) !== itemKey(removed));
+      saveToStorage("favorites", favorites);
+      updateFavHeart();
+      renderMineList();
+      remainingKeys = [];
+      showToast("Удалено");
+    });
+  });
+
+  // Обработчики для облачных (удаление)
+  mineListEl.querySelectorAll(".fav-remove[data-cloud-id]").forEach(btn => {
+    btn.addEventListener("click", async (e) => {
+      const idx = Number(e.currentTarget.dataset.cloudId);
+      const cloudItem = myCloud[idx];
+      if (!cloudItem) return;
+
+      if (!confirm("Удалить эту цитату из общей базы? Она пропадёт у всех.")) return;
+
+      const { collection, getDocs, deleteDoc, doc } = window.FIREBASE_FUNCS;
+      const snap = await getDocs(collection(window.FIREBASE_DB, "quotes"));
+      let foundId = null;
+      snap.forEach(d => {
+        const data = d.data();
+        if (data.text === cloudItem.text && data.userId === userId) {
+          foundId = d.id;
+        }
+      });
+      if (foundId) {
+        await deleteDoc(doc(window.FIREBASE_DB, "quotes", foundId));
       }
+      cloudQuotes = cloudQuotes.filter(x => !(x.text === cloudItem.text && x.userId === userId));
+      renderMineList();
+      showToast("Удалено из облака");
     });
   });
 }
-
     openMineBtn.addEventListener("click", () => {
       pulseIcon(openMineBtn);
       renderMineList();
@@ -2130,6 +2152,7 @@ function renderMineList() {
     text,
     author: author || "",
     tag,
+    userId: userId, 
     createdAt: serverTimestamp()
   });
   showToast("Цитата отправлена на модерацию!");
@@ -2320,6 +2343,7 @@ async function loadCloudQuotes() {
         text: d.text,
         author: d.author || "",
         tag: d.tag || "жизнь",
+        userId: d.userId || "",
         source: "cloud"
       });
     });
