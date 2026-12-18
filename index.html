@@ -1332,7 +1332,18 @@
     // ==================================================
     // 1. ДАННЫЕ (тестовые — потом заменим на большой блок)
     // ==================================================
-   
+   // ==================================================
+// ОЧИСТКА ВСТРОЕННОЙ БАЗЫ ОТ ДУБЛИКАТОВ (при загрузке)
+// ==================================================
+if (window.BASE_QUOTES && Array.isArray(window.BASE_QUOTES)) {
+  const seen = new Set();
+  window.BASE_QUOTES = window.BASE_QUOTES.filter(item => {
+    const key = (item.text || "").toLowerCase().replace(/[^\wа-яё\s]/gi, "").replace(/\s+/g, " ").trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 
 
     const CATEGORIES = {
