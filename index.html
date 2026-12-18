@@ -1873,48 +1873,67 @@
     // ==================================================
     // 11. МОИ
     // ==================================================
-    function renderMineList() {
-      if (userItems.length === 0) {
-        mineListEl.innerHTML = '<div class="empty-state">Пока пусто. Добавь свою цитату или шутку через кнопку «Добавить».</div>';
-        return;
+function renderMineList() {
+  // Показываем и локальные, и облачные цитаты
+  const allMine = [
+    ...userItems.map(x => ({ ...x, _source: "local" })),
+    ...cloudQuotes.map(x => ({ ...x, _source: "cloud" }))
+  ];
+
+  if (allMine.length === 0) {
+    mineListEl.innerHTML = '<div class="empty-state">Пока пусто. Добавь свою цитату или шутку через кнопку «Добавить».</div>';
+    return;
+  }
+
+  mineListEl.innerHTML = "";
+  allMine.forEach((item, i) => {
+    const el = document.createElement("div");
+    el.className = "fav-item";
+    const isCloud = item._source === "cloud";
+    el.innerHTML = `
+      <div class="fav-item-text">
+        ${item.type === "quote" ? "«" + item.text + "»" : item.text}
+        <span class="fav-item-author">— ${item.author || "без автора"} · ${item.tag} · ${item.type === "quote" ? "цитата" : "шутка"}${isCloud ? " · из облака" : ""}</span>
+      </div>
+      <div class="item-actions">
+        ${isCloud ? "" : `<button class="fav-edit" data-index="${i}" title="Редактировать">✏️</button>`}
+        ${isCloud ? "" : `<button class="fav-remove" data-index="${i}" title="Удалить">✕</button>`}
+      </div>
+    `;
+    mineListEl.appendChild(el);
+  });
+
+  // Обработчики для локальных (редактирование и удаление)
+  mineListEl.querySelectorAll(".fav-edit").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const idx = Number(e.currentTarget.dataset.index);
+      // idx здесь — индекс в allMine, но редактировать можно только локальные
+      const item = allMine[idx];
+      if (item._source === "local") {
+        const localIdx = userItems.findIndex(q => itemKey(q) === itemKey(item));
+        if (localIdx >= 0) openEditForm(localIdx);
       }
-      mineListEl.innerHTML = "";
-      userItems.forEach((item, i) => {
-        const el = document.createElement("div");
-        el.className = "fav-item";
-        el.innerHTML = `
-          <div class="fav-item-text">
-            ${item.type === "quote" ? "«" + item.text + "»" : item.text}
-            <span class="fav-item-author">— ${item.author || "без автора"} · ${item.tag} · ${item.type === "quote" ? "цитата" : "шутка"}</span>
-          </div>
-          <div class="item-actions">
-            <button class="fav-edit" data-index="${i}" title="Редактировать">✏️</button>
-            <button class="fav-remove" data-index="${i}" title="Удалить">✕</button>
-          </div>
-        `;
-        mineListEl.appendChild(el);
-      });
-      mineListEl.querySelectorAll(".fav-edit").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          const idx = Number(e.currentTarget.dataset.index);
-          openEditForm(idx);
-        });
-      });
-      mineListEl.querySelectorAll(".fav-remove").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          const idx = Number(e.currentTarget.dataset.index);
-          const removed = userItems[idx];
-          userItems.splice(idx, 1);
-          saveToStorage("userItems", userItems);
-          favorites = favorites.filter(f => itemKey(f) !== itemKey(removed));
-          saveToStorage("favorites", favorites);
-          updateFavHeart();
-          renderMineList();
-          remainingKeys = [];
-          showToast("Удалено");
-        });
-      });
-    }
+    });
+  });
+
+  mineListEl.querySelectorAll(".fav-remove").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const idx = Number(e.currentTarget.dataset.index);
+      const item = allMine[idx];
+      if (item._source === "local") {
+        const removed = userItems[idx];
+        userItems.splice(idx, 1);
+        saveToStorage("userItems", userItems);
+        favorites = favorites.filter(f => itemKey(f) !== itemKey(removed));
+        saveToStorage("favorites", favorites);
+        updateFavHeart();
+        renderMineList();
+        remainingKeys = [];
+        showToast("Удалено");
+      }
+    });
+  });
+}
 
     openMineBtn.addEventListener("click", () => {
       pulseIcon(openMineBtn);
@@ -2347,11 +2366,11 @@ async function loadCloudQuotes() {
         renderItem(prevItem, false);
       });
     }
+    renderMineList(); 
     showNextItem();
     initSlider();
     // ==================================================
-    // Мы переопределяем функцию getAllItems, чтобы она не брала дубликаты
-   // Ждём, пока Firebase загрузится, потом грузим облачные цитаты
+      // Ждём, пока Firebase загрузится, потом грузим облачные цитаты
 (function waitForFirebase(attempts = 0) {
   if (window.FIREBASE_FUNCS && window.FIREBASE_DB) {
     loadCloudQuotes();
