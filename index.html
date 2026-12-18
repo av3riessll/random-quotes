@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru" translate="no">
 <head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Генератор шуток и цитат</title>
@@ -1965,17 +1968,21 @@ function renderMineList() {
       const cloudItem = myCloud[idx];
       if (!cloudItem) return;
 
-      if (!confirm("Удалить эту цитату из общей базы? Она пропадёт у всех.")) return;
+      
 
       const { collection, getDocs, deleteDoc, doc } = window.FIREBASE_FUNCS;
       const snap = await getDocs(collection(window.FIREBASE_DB, "quotes"));
       let foundId = null;
       snap.forEach(d => {
-        const data = d.data();
-        if (data.text === cloudItem.text && data.userId === userId) {
-          foundId = d.id;
-        }
-      });
+  const data = d.data();
+  const t1 = (data.text || "").toLowerCase().trim();
+  const t2 = (cloudItem.text || "").toLowerCase().trim();
+    if (t1 === t2 && data.userId === userId) {
+    console.log("Ищу:", cloudItem.text, "userId:", userId, "foundId:", foundId);
+
+    foundId = d.id;
+  }
+});
       if (foundId) {
         await deleteDoc(doc(window.FIREBASE_DB, "quotes", foundId));
       }
