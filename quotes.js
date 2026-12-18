@@ -680,4 +680,14 @@ window.BASE_QUOTES = [
   { type: "joke", text: "Сон — это как перезагрузка. Иногда помогает, иногда нет.", author: "IT-фольклор", tag: "IT-юмор" },
   { type: "joke", text: "Я не ленивый. Я просто в режиме ожидания.", author: "IT-фольклор", tag: "IT-юмор" },
 ];
+// Очистка от дубликатов при загрузке
+(function() {
+  const seen = new Set();
+  window.BASE_QUOTES = window.BASE_QUOTES.filter(item => {
+    const key = (item.text || "").toLowerCase().replace(/[^\wа-яё\s]/gi, "").replace(/\s+/g, " ").trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+})();
 
